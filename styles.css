@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1a3a9e;
+    font-family: Arial, sans-serif;
+    color: #fff;
+}
+
+/*GRID LAYOUT */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "top1 top1 top2 top2"
+        "main main main right"
+        "footer footer footer footer";
+    gap: 6px;
+    padding: 6px;
+    min-height: 100vh;
+}
+
+/*SECTIONS */
+#top1 {
+    grid-area: top1;
+    background-color: #2563eb;
+    padding: 14px;
+    border: 2px solid #1d4ed8;
+}
+
+#top2 {
+    grid-area: top2;
+    background-color: #2563eb;
+    padding: 14px;
+    border: 2px solid #1d4ed8;
+}
+
+#main {
+    grid-area: main;
+    background-color: #2563eb;
+    padding: 14px;
+    border: 2px solid #1d4ed8;
+    min-height: 160px;
+}
+
+#right {
+    grid-area: right;
+    background-color: #2563eb;
+    padding: 0;
+    border: 2px solid #1d4ed8;
+    display: grid;
+    align-items: start;
+    justify-items: center;
+}
+
+#footer {
+    grid-area: footer;
+    background-color: #2563eb;
+    padding: 14px;
+    border: 2px solid #1d4ed8;
+}
+
+/*TOP1 — Unordered list with rounded corners + shadow */
+#top1 ul {
+    list-style: none;
+    padding: 0;
+}
+
+#top1 ul li {
+    background-color: #1e3a8a;
+    border-radius: 10px;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.6);
+    padding: 6px 12px;
+    margin: 5px 0;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* odd items hover (1, 3) purple background, dark text */
+#top1 ul li:nth-child(odd):hover {
+    background-color: #c084fc;
+    color: #1e1e1e;
+}
+
+/* even items hover (2, 4) silver background, pink text */
+#top1 ul li:nth-child(even):hover {
+    background-color: #c0c0c0;
+    color: #f472b6;
+}
+
+/*TOP2: ordered list (lower-latin), rounded corners, no shadow */
+#top2 ol {
+    list-style: lower-latin;
+    padding-left: 22px;
+    color: #000;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+#top2 ol li {
+    background-color: #337ee0;
+    border-radius: 10px;
+    padding: 6px 12px;
+    margin: 5px 0;
+    color: #000;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+    font-family: 'Times New Roman', Times, serif;
+}
+
+/* the clue span will be hidden by default */
+#top2 ol li .clue {
+    display: none;
+    font-style: italic;
+    font-size: 0.85em;
+}
+
+/* this will show clue when hovered */
+#top2 ol li:hover .clue {
+    display: inline;
+}
+
+/* Clue style for odd items */
+#top2 ol li:nth-child(odd) .clue {
+    color: #ffff44;
+    font-weight: bold;
+}
+
+/* Clue style for the even items */
+#top2 ol li:nth-child(even) .clue {
+    color: #ff4444;
+    font-weight: bold;
+}
+
+/* MAIN — Header + hidden paragraph on hover */
+.hover-container {
+    cursor: pointer;
+}
+
+.hover-container h2 {
+    background-color: #3a7ced;
+    padding: 8px 12px;
+    font-size: 1em;
+    font-weight: normal;
+    color: #fff;
+    display: inline-block;
+    width: 100%;
+}
+
+.hover-container p {
+    display: none;
+    background-color: #ea33cc;
+    padding: 10px 12px;
+    color: #fff;
+    line-height: 1.5;
+    font-size: 0.9em;
+}
+
+.hover-container:hover p {
+    display: block;
+}
+
+/*RIGHT image */
+#right img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/*FOOTER - Header with gradient background */
+#footer h2 {
+    background: linear-gradient(to right, #c0392b, #e67e22, #f1c40f, #e67e22, #c0392b);
+    text-align: center;
+    padding: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
